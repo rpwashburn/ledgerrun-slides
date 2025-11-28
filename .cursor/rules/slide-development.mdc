@@ -1,0 +1,228 @@
+---
+description: LedgerRun Slidev Presentation - Slide Development Guidelines
+globs:
+  - "components/**/*.vue"
+  - "components/_templates/**/*.vue"
+alwaysApply: true
+---
+
+# LedgerRun Slidev Presentation - Slide Development Guidelines
+
+## Project Overview
+This is a Slidev-based presentation for LedgerRun's AI strategy. All slides are built as Vue 3 components using the Composition API with TypeScript support.
+
+## Slide Development Guidelines
+
+### 1. Component Structure
+
+**ALWAYS use this pattern for new slides:**
+
+```vue
+<template>
+  <SlideContainer variant="subtle">
+    <SlideHeader 
+      title="Your Slide Title" 
+      :show-underline="true"
+    />
+    
+    <div class="flex-1 overflow-y-auto px-8 pb-4">
+      <!-- Your main content here -->
+    </div>
+    
+    <SlideFooter>
+      Your footer text here
+    </SlideFooter>
+  </SlideContainer>
+</template>
+
+<script setup lang="ts">
+// Imports and logic
+</script>
+```
+
+### 2. Shared Components (MUST USE)
+
+**SlideContainer** - Base wrapper for all slides
+- Props: `variant` ('default' | 'subtle' | 'dark')
+- Handles background gradients and blur circles
+- NEVER recreate background patterns manually
+
+**SlideHeader** - Standardized header
+- Props: `title`, `subtitle?`, `showUnderline?` (default: true)
+- Automatically handles gradient text and underline bar
+
+**SlideFooter** - Reusable footer
+- Props: `accentColor?` ('blue' | 'emerald' | 'amber')
+- Slot for content
+
+**IconContainer** - Gradient icon boxes
+- Props: `variant` ('blue' | 'emerald' | 'amber' | 'red'), `size?` ('sm' | 'md' | 'lg')
+- Slot for SVG icon
+
+**ContentCard** - Reusable cards
+- Props: `variant?` ('default' | 'accent' | 'highlight'), `borderColor?`
+- Slot for content
+
+### 3. Layout Patterns
+
+**Fixed Header + Scrollable Content + Fixed Footer:**
+```vue
+<SlideContainer>
+  <SlideHeader title="..." />
+  
+  <!-- ALWAYS use flex-1 and overflow-y-auto for content -->
+  <div class="flex-1 overflow-y-auto px-8 pb-4">
+    <!-- Content -->
+  </div>
+  
+  <SlideFooter>Footer text</SlideFooter>
+</SlideContainer>
+```
+
+**Grid Layouts for Cards:**
+```vue
+<!-- 2 columns -->
+<div class="grid grid-cols-2 gap-4">
+  <ContentCard>Left content</ContentCard>
+  <ContentCard>Right content</ContentCard>
+</div>
+
+<!-- 3 columns -->
+<div class="grid grid-cols-3 gap-4">
+  <!-- Cards -->
+</div>
+```
+
+### 4. Typography & Styling
+
+**Use CSS Variables:**
+- `var(--font-display)` for headings
+- `var(--font-body)` for body text
+- `var(--clr-text-primary)` for white text
+- `var(--clr-text-secondary)` for muted text
+- `var(--clr-accent)` for blue accent
+
+**Text Utilities (from theme):**
+- `.gradient-text` - White to slate gradient
+- `.gradient-text-accent` - Blue to cyan gradient
+
+**Never hardcode:**
+- Background gradients (use SlideContainer)
+- Blur circles (handled by SlideContainer)
+- Icon containers (use IconContainer)
+
+### 5. Component Naming
+
+- All slide components end with `Slide.vue` (e.g., `CompetitionSlide.vue`)
+- Shared components in `components/shared/` folder
+- Templates in `components/_templates/` folder
+- Use PascalCase for component names
+
+### 6. Vue Best Practices
+
+**Use Composition API:**
+```vue
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+
+const items = ref(['Item 1', 'Item 2'])
+const count = computed(() => items.value.length)
+</script>
+```
+
+**Define Props with TypeScript:**
+```vue
+<script setup lang="ts">
+interface Props {
+  title: string
+  subtitle?: string
+  items?: string[]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  items: () => []
+})
+</script>
+```
+
+### 7. Color System
+
+**Primary Colors:**
+- Blue: `#3b82f6` / `from-blue-500 to-blue-600`
+- Emerald: `#10b981` / `from-emerald-500 to-emerald-600`
+- Amber: `#f59e0b` / `from-amber-500 to-amber-600`
+- Red: `#ef4444` / `from-red-500 to-red-600`
+
+**Backgrounds:**
+- Slate: `from-slate-900 via-slate-800 to-slate-900`
+
+**ALWAYS use Tailwind classes or CSS variables**
+
+### 8. Icons
+
+**Use inline SVG with IconContainer:**
+```vue
+<IconContainer variant="blue">
+  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+  </svg>
+</IconContainer>
+```
+
+### 9. Responsive Text Sizing
+
+Use Tailwind responsive classes:
+- Titles: `text-2xl md:text-3xl lg:text-4xl`
+- Body: `text-sm md:text-base lg:text-lg`
+- Captions: `text-xs md:text-sm`
+
+### 10. Common Patterns
+
+**Section Overview Cards:**
+Use `SectionOverviewTemplate` component instead of recreating manually.
+
+**Lists with custom bullets:**
+```vue
+<ul class="list-disc list-inside space-y-2 text-slate-300">
+  <li><span class="text-white font-semibold">Bold label:</span> Description text</li>
+</ul>
+```
+
+**Gradient borders:**
+```vue
+<div class="border border-blue-500/30">
+  <!-- Blue border with 30% opacity -->
+</div>
+```
+
+## Development Workflow
+
+1. **Starting a new slide?** Copy `_SlideTemplate.vue`
+2. Import shared components (SlideContainer, SlideHeader, etc.)
+3. Focus on unique content, not boilerplate
+4. Use templates for common patterns
+5. Test responsive behavior
+
+## Anti-Patterns (AVOID)
+
+❌ Recreating background gradients manually
+❌ Hardcoding blur circles
+❌ Not using SlideContainer
+❌ Creating custom header styles
+❌ Inline gradient definitions
+❌ Copying and pasting large blocks of boilerplate
+❌ Using `<style>` for things that should be in shared components
+
+## Performance
+
+- Keep components focused and small
+- Use v-if for conditional rendering (not v-show) for large sections
+- Lazy load heavy content if needed
+- Avoid deep nesting (max 4-5 levels)
+
+## Accessibility
+
+- Use semantic HTML (`<h1>`, `<h2>`, etc.)
+- Ensure sufficient color contrast (WCAG AA minimum)
+- Provide alt text for images
+- Use aria labels for icon-only buttons

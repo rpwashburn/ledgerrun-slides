@@ -1,0 +1,225 @@
+/* =========================
+   Design Tokens
+   LedgerRun AI Deck
+   ========================= */
+
+/* ---- Gradient Definitions ---- */
+:root {
+  /* Background Gradients */
+  --gradient-bg-primary: linear-gradient(to bottom right, #0f172a, #1e293b, #0f172a);
+  --gradient-bg-surface: linear-gradient(to bottom right, #111216, #1e293b, #111216);
+  --gradient-bg-dark: linear-gradient(to bottom right, #0B0C10, #111216, #0B0C10);
+  
+  /* Text Gradients */
+  --gradient-text-primary: linear-gradient(to right, #ffffff, #cbd5e1);
+  --gradient-text-accent: linear-gradient(90deg, #3A8DFF 0%, #22D3EE 100%);
+  
+  /* Icon Container Gradients */
+  --gradient-icon-blue: linear-gradient(to bottom right, #3b82f6, #2563eb);
+  --gradient-icon-emerald: linear-gradient(to bottom right, #10b981, #059669);
+  --gradient-icon-amber: linear-gradient(to bottom right, #f59e0b, #d97706);
+  --gradient-icon-red: linear-gradient(to bottom right, #ef4444, #dc2626);
+  
+  /* Overlay Gradients (for footers) */
+  --gradient-overlay-blue: linear-gradient(to right, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
+  --gradient-overlay-emerald: linear-gradient(to right, rgba(16, 185, 129, 0.2), rgba(34, 211, 238, 0.2), rgba(16, 185, 129, 0.2));
+  --gradient-overlay-amber: linear-gradient(to right, rgba(245, 158, 11, 0.2), rgba(249, 115, 22, 0.2), rgba(245, 158, 11, 0.2));
+  
+  /* Underline Gradient */
+  --gradient-underline: linear-gradient(to right, #3b82f6, #10b981);
+}
+
+/* ---- Shadow Definitions ---- */
+:root {
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.25);
+  --shadow-xl: 0 18px 40px rgba(0, 0, 0, 0.35);
+  
+  /* Colored Shadows for Icons */
+  --shadow-blue: 0 10px 24px rgba(59, 130, 246, 0.3);
+  --shadow-emerald: 0 10px 24px rgba(16, 185, 129, 0.3);
+  --shadow-amber: 0 10px 24px rgba(245, 158, 11, 0.3);
+  --shadow-red: 0 10px 24px rgba(239, 68, 68, 0.3);
+}
+
+/* ---- Border Radius Scale ---- */
+:root {
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* ---- Animation & Transitions ---- */
+:root {
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+  
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ---- Icon Sizes ---- */
+:root {
+  --icon-xs: 16px;
+  --icon-sm: 20px;
+  --icon-md: 24px;
+  --icon-lg: 32px;
+  --icon-xl: 40px;
+}
+
+/* ---- Z-Index Scale ---- */
+:root {
+  --z-background: 0;
+  --z-base: 1;
+  --z-content: 10;
+  --z-header: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-tooltip: 50;
+}
+
+/* ---- Backdrop Blur ---- */
+:root {
+  --blur-sm: blur(4px);
+  --blur-md: blur(12px);
+  --blur-lg: blur(24px);
+  --blur-xl: blur(40px);
+}
+
+/* ---- Card & Panel Styles ---- */
+:root {
+  --card-padding: 1.5rem;
+  --card-border: 1px solid rgba(71, 85, 105, 0.5);
+  --card-bg: rgba(30, 41, 59, 0.5);
+  --card-hover-border: rgba(59, 130, 246, 0.5);
+}
+
+/* ---- Utility Classes for Common Patterns ---- */
+
+/* Blur Circle Background Pattern */
+.bg-blur-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.bg-blur-pattern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 384px;
+  height: 384px;
+  background: #3b82f6;
+  border-radius: var(--radius-full);
+  filter: blur(96px);
+}
+
+.bg-blur-pattern::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 384px;
+  height: 384px;
+  background: #10b981;
+  border-radius: var(--radius-full);
+  filter: blur(96px);
+}
+
+/* Alternative blur pattern (smaller circles) */
+.bg-blur-pattern-sm {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.bg-blur-pattern-sm::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 320px;
+  background: #3b82f6;
+  border-radius: var(--radius-full);
+  filter: blur(96px);
+}
+
+.bg-blur-pattern-sm::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  background: #10b981;
+  border-radius: var(--radius-full);
+  filter: blur(96px);
+}
+
+/* Gradient Text Utilities */
+.gradient-text-primary {
+  background: var(--gradient-text-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-accent {
+  background: var(--gradient-text-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Accent Underline */
+.accent-underline {
+  width: 64px;
+  height: 2px;
+  background: var(--gradient-underline);
+  border-radius: var(--radius-full);
+  margin-top: 0.375rem;
+}
+
+/* Transition Utilities */
+.transition-base {
+  transition: all var(--transition-base) var(--ease-in-out);
+}
+
+.transition-fast {
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+/* Card Hover Effect */
+.card-hover {
+  transition: all var(--transition-base) var(--ease-in-out);
+}
+
+.card-hover:hover {
+  border-color: var(--card-hover-border);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Backdrop Filter Utilities */
+.backdrop-blur-sm {
+  backdrop-filter: var(--blur-sm);
+}
+
+.backdrop-blur-md {
+  backdrop-filter: var(--blur-md);
+}
+
+.backdrop-blur-lg {
+  backdrop-filter: var(--blur-lg);
+}
+

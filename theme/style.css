@@ -1,0 +1,383 @@
+/* =========================
+   LedgerRun AI Deck – Theme
+   ========================= */
+
+/* Import Design Tokens */
+@import './tokens.css';
+
+/* ---- Color System (WCAG AA on both light/dark) ---- */
+:root {
+  /* Base */
+  --clr-bg: #0B0C10;          /* near-black canvas for title + section dividers */
+  --clr-surface: #111216;     /* dark surface for content slides */
+  --clr-panel: #151821;       /* cards/panels */
+  --clr-elev: #1B2030;        /* elevated elements (callouts, code, quotes) */
+
+  /* Text */
+  --clr-text-primary: #FFFFFF;
+  --clr-text-secondary: #BAC2CF; /* muted body */
+  --clr-text-tertiary: #8E99AE;  /* captions, footnotes */
+  --clr-link: #9CC9FF;
+
+  /* Accents */
+  --clr-accent: #3A8DFF;      /* primary brand accent (buttons, highlights) */
+  --clr-accent-2: #22D3EE;    /* cyan for data/metrics highlights */
+  --clr-success: #34D399;
+  --clr-warning: #F59E0B;
+  --clr-danger:  #F87171;
+  --clr-border:  #2A3345;
+
+  /* Gradients (for sparse use) */
+  --g-accent: linear-gradient(90deg, #3A8DFF 0%, #22D3EE 100%);
+
+  /* Overlays */
+  --clr-overlay-80: rgba(11, 12, 16, 0.8);
+  --clr-overlay-50: rgba(11, 12, 16, 0.5);
+}
+
+/* ---- Typography (modern, clinical, high-trust) ----
+   Pair: Display = Inter Tight / SF Pro Display; Body = Inter / Roboto */
+:root {
+  --font-display: "Inter Tight", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Roboto", system-ui, sans-serif;
+
+  /* Type scale (mobile-safe, scales up on desktop) */
+  --fs-xxl: clamp(40px, 6vw, 84px);   /* big title */
+  --fs-xl:  clamp(28px, 4vw, 48px);   /* h1 on content slides */
+  --fs-lg:  clamp(20px, 2.4vw, 28px); /* section headers, key stats */
+  --fs-md:  clamp(16px, 1.6vw, 20px); /* body */
+  --fs-sm:  clamp(13px, 1.2vw, 16px); /* captions, labels */
+  --lh-tight: 1.1;
+  --lh-body: 1.45;
+  --tracking-tight: -0.02em;
+}
+
+/* ---- Spacing & Grid ---- */
+:root {
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 72px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-soft: 0 10px 24px rgba(0,0,0,0.25);
+  --shadow-hard: 0 18px 40px rgba(0,0,0,0.35);
+}
+
+/* ---- Slide Canvas ---- */
+.slidev-layout {
+  background: var(--clr-bg);
+  color: var(--clr-text-primary);
+  font-family: var(--font-body);
+}
+
+.slide--content {
+  background: var(--clr-surface);
+}
+
+.slide--title,
+.slide--section {
+  background: var(--clr-bg);
+}
+
+/* ---- Titles & Text ---- */
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xxl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 800;
+}
+
+.subtitle {
+  font-size: var(--fs-lg);
+  color: var(--clr-text-secondary);
+  margin-top: var(--space-3);
+  max-width: 70ch;
+}
+
+.h1 { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 700; }
+.h2 { font-size: var(--fs-lg); font-weight: 700; color: var(--clr-text-primary); }
+.p  { font-size: var(--fs-md); line-height: var(--lh-body); color: var(--clr-text-secondary); }
+.caption { font-size: var(--fs-sm); color: var(--clr-text-tertiary); }
+
+/* Override default Slidev styles */
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--clr-text-primary);
+}
+
+h2 {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--clr-text-primary);
+}
+
+h3 {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--clr-text-primary);
+}
+
+p {
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--clr-text-secondary);
+}
+
+/* ---- Layout Helpers ---- */
+.grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-5); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+
+/* ---- Cards, Callouts, Pills ---- */
+.card {
+  background: var(--clr-panel);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-soft);
+}
+
+.callout {
+  background: var(--clr-elev);
+  border: 1px solid rgba(58,141,255,0.3);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  outline: 1px solid rgba(34,211,238,0.12);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(58,141,255,0.12);
+  color: var(--clr-text-primary);
+  border: 1px solid rgba(58,141,255,0.25);
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---- Lists ---- */
+ul, ol {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--clr-text-secondary);
+}
+
+ul > li::marker, ol > li::marker { 
+  color: var(--clr-accent); 
+}
+
+li {
+  color: var(--clr-text-secondary);
+}
+
+/* ---- Icons & Illustration ---- */
+.icon {
+  width: 28px; height: 28px;
+  color: var(--clr-accent);
+  flex: 0 0 auto;
+}
+.icon--muted { color: var(--clr-text-tertiary); }
+
+/* ---- Imagery ----
+   Use high-credibility, clinical/lab/finance imagery.
+   Apply subtle dark overlay on busy photos for legibility. */
+.figure {
+  position: relative; overflow: hidden; border-radius: var(--radius-lg);
+}
+.figure img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(1) contrast(1.05);
+}
+.figure::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.35));
+}
+
+/* ---- Data Viz (charts/tables screenshots or native elements) ---- */
+.chart, .table {
+  background: var(--clr-panel);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+.chart-title { font-size: var(--fs-sm); color: var(--clr-text-tertiary); text-transform: uppercase; }
+
+/* ---- Badges for Funding/Status ---- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px;
+  background: rgba(52,211,153,0.14);
+  border: 1px solid rgba(52,211,153,0.3);
+  color: #BBF7D0;
+  border-radius: 10px;
+  font-size: var(--fs-sm);
+}
+
+/* ---- Buttons (for mock CTAs) ---- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 18px; border-radius: 12px;
+  background: var(--g-accent);
+  color: #0A0F1C; font-weight: 700;
+  border: none; box-shadow: var(--shadow-soft);
+}
+.btn--ghost {
+  background: transparent; color: var(--clr-text-primary);
+  border: 1px solid var(--clr-border);
+}
+
+/* ---- Dividers & Accents ---- */
+.rule { height: 1px; background: var(--clr-border); border: 0; }
+.kicker { color: var(--clr-accent-2); text-transform: uppercase; letter-spacing: .08em; font-size: var(--fs-sm); }
+
+/* ---- Accessibility ----
+   - Minimum contrast ratio 4.5:1 for body text, 3:1 for large titles.
+   - Hit areas for buttons >= 44px.
+   - Avoid pure reds/greens for status without an icon or label. */
+
+/* ========================= 
+   Gradient Utilities 
+   ========================= */
+
+/* Background Gradients */
+.gradient-bg-primary {
+  background: linear-gradient(to bottom right, #0f172a, #1e293b, #0f172a);
+}
+
+.gradient-bg-surface {
+  background: linear-gradient(to bottom right, #111216, #1e293b, #111216);
+}
+
+/* Subtle background pattern with colored blurs */
+.gradient-bg-subtle {
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-bg-subtle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  z-index: 0;
+}
+
+.gradient-bg-subtle::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 384px;
+  height: 384px;
+  background: #3b82f6;
+  border-radius: 9999px;
+  filter: blur(96px);
+  opacity: 0.05;
+  z-index: 0;
+}
+
+/* Gradient text effects */
+.gradient-text {
+  background: linear-gradient(to right, #ffffff, #cbd5e1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-accent {
+  background: linear-gradient(90deg, #3A8DFF 0%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Accent underline for headers */
+.accent-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.accent-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(to right, #3b82f6, #10b981);
+  border-radius: 9999px;
+}
+
+/* Reusable info card style */
+.info-card {
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.1);
+}
+
+/* Icon containers with gradient backgrounds */
+.icon-container-blue {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to bottom right, #3b82f6, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.3);
+}
+
+.icon-container-emerald {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to bottom right, #10b981, #059669);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+}
+
+.icon-container-amber {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to bottom right, #f59e0b, #d97706);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.3);
+}
+
